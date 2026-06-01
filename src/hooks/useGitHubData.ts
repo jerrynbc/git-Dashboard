@@ -1,6 +1,26 @@
 import { useState, useEffect, useCallback } from 'react';
 import api from '../services/api';
 
+export interface Contributor {
+  login: string;
+  avatar_url: string;
+  html_url: string;
+  contributions: number;
+}
+
+export interface ReleaseData {
+  id: number;
+  tag_name: string;
+  name: string;
+  body: string;
+  published_at: string;
+  total_downloads?: number;
+  assets?: {
+    name: string;
+    download_count: number;
+  }[];
+}
+
 export function useGitHubData(projectId: number | null) {
   const [repo, setRepo] = useState<any>(null);
   const [releases, setReleases] = useState<any[]>([]);

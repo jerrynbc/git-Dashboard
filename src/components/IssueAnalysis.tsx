@@ -111,7 +111,7 @@ export function IssueAnalysis({ analysis, loading }: IssueAnalysisProps) {
             <div className={`p-4 rounded-xl ${isDark ? 'bg-gray-700' : 'bg-gray-50'}`}>
               <p className={`text-sm mb-1 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>平均解决时间</p>
               <p className={`text-xl font-bold ${isDark ? 'text-white' : 'text-gray-900'}`}>
-                {analysis.averageResolutionTime !== undefined ? analysis.averageResolutionTime.toFixed(1) : '0'} 天
+                {analysis.avgResolutionTime !== undefined ? analysis.avgResolutionTime.toFixed(1) : '0'} 天
               </p>
             </div>
             <div className={`p-4 rounded-xl ${isDark ? 'bg-gray-700' : 'bg-gray-50'}`}>

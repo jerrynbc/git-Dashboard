@@ -13,6 +13,15 @@ export interface Issue {
   comments_count: number;
 }
 
+export interface IssueAnalysis {
+  openCount: number;
+  closedCount: number;
+  totalCount: number;
+  avgResolutionTime: number;
+  recentIssues: Issue[];
+  labelDistribution: Record<string, number>;
+}
+
 export function useIssueData(projectId: number | null) {
   const [issues, setIssues] = useState<Issue[]>([]);
   const [analysis, setAnalysis] = useState<any>(null);

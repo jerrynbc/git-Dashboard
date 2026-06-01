@@ -16,6 +16,16 @@ export interface PR {
   reviews_count: number;
 }
 
+export interface PRAnalysis {
+  total: number;
+  open: number;
+  merged: number;
+  closed: number;
+  avgMergeTime: number;
+  rejectionRate: number;
+  recentPRs: PR[];
+}
+
 export function usePRData(projectId: number | null) {
   const [prs, setPrs] = useState<PR[]>([]);
   const [analysis, setAnalysis] = useState<any>(null);

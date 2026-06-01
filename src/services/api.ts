@@ -1,6 +1,12 @@
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
 
-async function fetchAPI(endpoint, options = {}) {
+interface FetchOptions {
+  method?: string;
+  body?: string;
+  headers?: Record<string, string>;
+}
+
+async function fetchAPI(endpoint: string, options: FetchOptions = {}) {
   const url = `${API_BASE_URL}${endpoint}`;
   
   try {

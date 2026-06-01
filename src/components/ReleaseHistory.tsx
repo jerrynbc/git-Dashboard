@@ -21,7 +21,8 @@ export function ReleaseHistory({ releases }: ReleaseHistoryProps) {
       <h3 className={`text-lg font-semibold mb-4 ${isDark ? 'text-white' : 'text-gray-900'}`}>最近发布</h3>
       <div className="space-y-4">
         {releases.map((release) => {
-          const totalDownloads = release.assets.reduce((sum, asset) => sum + asset.download_count, 0);
+          const assets = release.assets || [];
+          const totalDownloads = release.total_downloads || assets.reduce((sum, asset) => sum + (asset.download_count || 0), 0);
           return (
             <div
               key={release.tag_name}
@@ -43,18 +44,18 @@ export function ReleaseHistory({ releases }: ReleaseHistoryProps) {
                 </div>
                 <p className={`text-sm mb-2 ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>{formatDate(release.published_at)}</p>
                 <div className="flex flex-wrap gap-2">
-                  {release.assets.slice(0, 3).map((asset) => (
+                  {assets.slice(0, 3).map((asset, index) => (
                     <span
-                      key={asset.name}
+                      key={index}
                       className={`text-xs px-2 py-1 rounded-md ${
                         isDark ? 'bg-gray-700 text-gray-300' : 'bg-gray-100 text-gray-600'
                       }`}
                     >
-                      {asset.name.split('_')[2]}: {asset.download_count}
+                      {asset.name?.split('_')[2] || asset.name}: {asset.download_count || 0}
                     </span>
                   ))}
-                  {release.assets.length > 3 && (
-                    <span className={`text-xs ${isDark ? 'text-gray-500' : 'text-gray-400'}`}>+{release.assets.length - 3} more</span>
+                  {assets.length > 3 && (
+                    <span className={`text-xs ${isDark ? 'text-gray-500' : 'text-gray-400'}`}>+{assets.length - 3} more</span>
                   )}
                 </div>
               </div>

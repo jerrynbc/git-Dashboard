@@ -79,7 +79,7 @@ export function PRAnalysis({ analysis, loading }: PRAnalysisProps) {
             <Clock className="w-5 h-5 text-blue-500" />
             <span className={`text-sm font-medium ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>平均合并时间</span>
           </div>
-          <p className="text-xl font-bold">{formatTime(analysis.averageMergeTime)}</p>
+          <p className="text-xl font-bold">{formatTime(analysis.avgMergeTime)}</p>
         </div>
 
         <div className={`p-4 rounded-xl ${isDark ? 'bg-gray-700' : 'bg-gray-50'}`}>

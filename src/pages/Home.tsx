@@ -39,8 +39,7 @@ export default function Home() {
   
   const [snapshots, setSnapshots] = useState<SnapshotData[]>([]);
   const [showAddProject, setShowAddProject] = useState(false);
-  const [newProjectOwner, setNewProjectOwner] = useState('');
-  const [newProjectRepo, setNewProjectRepo] = useState('');
+  const [newProjectUrl, setNewProjectUrl] = useState('');
   const [newProjectDisplayName, setNewProjectDisplayName] = useState('');
   
   const [autoRefresh, setAutoRefresh] = useState(false);
@@ -89,35 +88,24 @@ export default function Home() {
   };
 
   const handleAddProject = async () => {
-    if (!newProjectOwner && !newProjectRepo) {
-      alert('请填写项目所有者和仓库名，或输入完整的 GitHub URL');
+    if (!newProjectUrl.trim()) {
+      alert('请输入 GitHub 项目地址');
       return;
     }
     
-    let owner = newProjectOwner;
-    let repo = newProjectRepo;
-    
-    if (newProjectRepo.includes('github.com')) {
-      const urlMatch = newProjectRepo.match(/github\.com\/([^\/]+)\/([^\/\?#]+)/);
-      if (urlMatch) {
-        owner = urlMatch[1];
-        repo = urlMatch[2];
-      } else {
-        alert('无法解析 GitHub URL，请检查格式');
-        return;
-      }
-    }
-    
-    if (!owner || !repo) {
-      alert('请填写项目所有者和仓库名');
+    const urlMatch = newProjectUrl.match(/github\.com\/([^\/]+)\/([^\/\?#]+)/);
+    if (!urlMatch) {
+      alert('无法解析 GitHub URL，请输入类似 https://github.com/owner/repo 的地址');
       return;
     }
+    
+    const owner = urlMatch[1];
+    const repo = urlMatch[2];
     
     try {
       await addProject(owner, repo, newProjectDisplayName || repo);
       setShowAddProject(false);
-      setNewProjectOwner('');
-      setNewProjectRepo('');
+      setNewProjectUrl('');
       setNewProjectDisplayName('');
     } catch (error) {
       alert('添加项目失败: ' + (error as Error).message);
@@ -262,25 +250,13 @@ export default function Home() {
             <div className="space-y-4">
               <div>
                 <label className={`block text-sm font-medium mb-1 ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
-                  所有者/组织
+                  GitHub 地址
                 </label>
                 <input
                   type="text"
-                  value={newProjectOwner}
-                  onChange={(e) => setNewProjectOwner(e.target.value)}
-                  placeholder="例如: chaitin"
-                  className={`w-full px-4 py-2 rounded-lg border ${isDark ? 'bg-gray-700 border-gray-600 text-white' : 'bg-white border-gray-300 text-gray-900'}`}
-                />
-              </div>
-              <div>
-                <label className={`block text-sm font-medium mb-1 ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
-                  仓库名
-                </label>
-                <input
-                  type="text"
-                  value={newProjectRepo}
-                  onChange={(e) => setNewProjectRepo(e.target.value)}
-                  placeholder="例如: chaitin-cli"
+                  value={newProjectUrl}
+                  onChange={(e) => setNewProjectUrl(e.target.value)}
+                  placeholder="https://github.com/owner/repo"
                   className={`w-full px-4 py-2 rounded-lg border ${isDark ? 'bg-gray-700 border-gray-600 text-white' : 'bg-white border-gray-300 text-gray-900'}`}
                 />
               </div>
@@ -292,7 +268,7 @@ export default function Home() {
                   type="text"
                   value={newProjectDisplayName}
                   onChange={(e) => setNewProjectDisplayName(e.target.value)}
-                  placeholder="例如: Chaitin CLI"
+                  placeholder="自定义显示名称"
                   className={`w-full px-4 py-2 rounded-lg border ${isDark ? 'bg-gray-700 border-gray-600 text-white' : 'bg-white border-gray-300 text-gray-900'}`}
                 />
               </div>
